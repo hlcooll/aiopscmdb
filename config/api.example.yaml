@@ -1,0 +1,27 @@
+server:
+  listen_addr: ":8080"
+
+database:
+  host: "127.0.0.1"
+  port: 5432
+  user: "postgres"
+  password: "change-me"
+  name: "appdb"
+  ssl_mode: "disable"
+
+redis:
+  addr: "127.0.0.1:6379"
+  password: ""
+  db: 0
+
+ai_service:
+  base_url: "http://localhost:8090"
+
+model:
+  provider: "vllm"
+  name: "QwQ-32B"
+  base_url: "http://localhost:8000/v1"
+  model: "QwQ-32B"
+  api_key: "EMPTY"
+  timeout_seconds: 120
+  stream_enabled: true

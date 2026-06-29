@@ -1,0 +1,36 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: registry.cn-shanghai.aliyuncs.com/tsny_static_tool/pgvector:0.8.0-pg16
+    platform: linux/amd64
+    container_name: postgres16
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: appdb
+      TZ: Asia/Shanghai
+    ports:
+      - "15432:5432"
+    volumes:
+      - ./postgres16/data:/var/lib/postgresql/data
+      - ./postgres16/init:/docker-entrypoint-initdb.d
+    networks:
+      - backend
+
+  redis:
+    image: registry.cn-shanghai.aliyuncs.com/tsny_static_tool/redis:7.0.10
+    container_name: redis7
+    restart: always
+    command: redis-server --requirepass ${REDIS_PASSWORD:-change-me} --appendonly yes
+    ports:
+      - "16379:6379"
+    volumes:
+      - ./redis7/data:/data
+    networks:
+      - backend
+
+networks:
+  backend:
+    driver: bridge

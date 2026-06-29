@@ -1,0 +1,26 @@
+server:
+  host: "0.0.0.0"
+  port: 8090
+
+vllm:
+  base_url: "http://localhost:8000/v1"
+  api_key: "EMPTY"
+  model: "QwQ-32B"
+
+ai:
+  mock_mode: false
+  temperature: 0.2
+  max_tokens: 2048
+
+redis:
+  addr: "127.0.0.1:6379"
+  password: ""
+  db: 0
+
+database:
+  host: "127.0.0.1"
+  port: 5432
+  user: "postgres"
+  password: "change-me"
+  name: "appdb"
+  ssl_mode: "disable"

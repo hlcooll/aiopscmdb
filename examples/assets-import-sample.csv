@@ -1,0 +1,5 @@
+id,name,type,environment,owner,status,ip,parentId
+app-catalog-prod,catalog-service,app,prod,商品平台,active,,gateway
+db-catalog-prod-01,db-catalog-prod-01,mysql,prod,DBA,active,10.20.8.31,app-catalog-prod
+redis-catalog-prod,redis-catalog-prod,redis,prod,中间件组,active,10.20.8.45,app-catalog-prod
+host-prod-21,node-prod-21,host,prod,SRE,active,10.20.8.21,db-catalog-prod-01
